@@ -1,33 +1,30 @@
-# Slime Trouble
+# SlimeTrouble
 
-## Requisitos Generales
+Prototipo web de estrategia táctica por turnos: sacrifica guardianes para desplegar otros, protege cuatro carriles y detén las oleadas de slimes.
 
-### Python
-- **Linux**: Python 3 y `pip` ya deberían estar preinstalados en la mayoría de las distribuciones. Si no es así, se pueden instalar fácilmente.
-- **Windows**: Python 3 debe ser instalado y configurado en el PATH.
+## Requisitos
 
-### Pygame
-- Pygame es una biblioteca esencial para el juego. Se instalará usando `pip`.
+- Node.js 18 o posterior para el servidor local y las pruebas.
+- Navegador moderno con soporte para módulos JavaScript.
+- No requiere dependencias externas.
 
----
-
+## Ejecutar
 
 ```bash
-sudo apt update
-sudo apt install python3 python3-pip -y
-sudo apt install python3-pygame
-
+npm start
 ```
 
+Abre <http://127.0.0.1:4173> para ver el menú principal. Pulsa **Jugar ahora** para iniciar una partida; desde la partida puedes volver al menú. Para ejecutar las pruebas: `npm test`.
+Puedes fijar una semilla reproducible con `?seed=123`.
 
-## Linux
+## Controles
 
-```
-git clone git@github.com:Leined18/2-game.git && cd 2-game && python3 inicio.py
-```
+1. Selecciona una carta. El Aliento aparece gratis una vez por turno si hay espacio en tu zona.
+2. Para las demás cartas, marca en el tablero tantas unidades aliadas como indique su coste de sacrificio. Puedes sacrificar en cualquier carril.
+3. Coloca la carta en tu zona (columnas 1–2). También puedes ocupar una casilla que hayas seleccionado para sacrificar.
+4. Los slimes anuncian el carril de entrada. Si esa casilla enemiga está ocupada, la amenaza espera; un slime en el frente ataca hasta que lo elimines.
+5. Pulsa **Terminar turno** para resolver ataques, avance enemigo y aparición del siguiente Aliento.
 
-## Windows
+Los fuentes y artefactos generados de Python/Pygame se retiraron. Los sonidos originales se conservan en `assets/audio/`; el MVP aún no los reproduce.
 
-```
-git clone https://github.com/Leined18/2-game.git; cd 2-game; python inicio.py
-```
+Consulta [ARCHITECTURE.md](./ARCHITECTURE.md) para el diseño del sistema y [CONTRIBUTING.md](./CONTRIBUTING.md) para añadir contenido.

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101914">
+    <meta name="description" content="Defiende tu jardín de las oleadas de slimes en SlimeTrouble.">
+    <title>SlimeTrouble — Menú principal</title>
+    <link rel="stylesheet" href="./styles/menu.css">
+  </head>
+  <body>
+    <main class="menu-shell">
+      <header class="menu-header">
+        <a class="brand" href="./index.html" aria-label="SlimeTrouble, inicio">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span>Slime<span class="brand-accent">Trouble</span></span>
+        </a>
+        <span class="status-pill"><span aria-hidden="true"></span> PROTOTIPO JUGABLE</span>
+      </header>
+
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">EL JARDÍN ESTÁ EN PELIGRO</p>
+          <h1 id="hero-title">Piensa rápido.<br><span>Planta defensa.</span></h1>
+          <p class="hero-description">
+            Los slimes avanzan por los carriles. Elige tus guardianes, administra la energía
+            y protege el jardín turno a turno.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="./game.html">
+              Jugar ahora <span aria-hidden="true">→</span>
+            </a>
+            <a class="button button-secondary" href="#como-jugar">Cómo se juega</a>
+          </div>
+          <div class="quick-facts" aria-label="Características">
+            <span>4 carriles</span><i aria-hidden="true"></i>
+            <span>Cartas tácticas</span><i aria-hidden="true"></i>
+            <span>Oleadas de slimes</span>
+          </div>
+        </div>
+
+        <div class="preview-card" aria-label="Vista previa del tablero" role="img">
+          <div class="preview-heading">
+            <div><span class="preview-dot"></span><span class="preview-dot"></span><span class="preview-dot"></span></div>
+            <span>JARDÍN DE GUARDIA</span>
+            <span class="preview-round">RONDA 03</span>
+          </div>
+          <div class="preview-board" aria-hidden="true">
+            <div class="preview-lane">
+              <span class="preview-cell"><b>🌱</b></span><span class="preview-cell"></span>
+              <span class="preview-cell preview-enemy">🟣</span><span class="preview-cell"></span>
+              <span class="preview-cell preview-next"></span>
+            </div>
+            <div class="preview-lane">
+              <span class="preview-cell"></span><span class="preview-cell"><b>🌱</b></span>
+              <span class="preview-cell"></span><span class="preview-cell preview-enemy">🟣</span>
+              <span class="preview-cell preview-next preview-next-active">🟣</span>
+            </div>
+            <div class="preview-lane">
+              <span class="preview-cell"><b>🌿</b></span><span class="preview-cell"></span>
+              <span class="preview-cell preview-enemy">🟣</span><span class="preview-cell"></span>
+              <span class="preview-cell preview-next"></span>
+            </div>
+            <div class="preview-lane">
+              <span class="preview-cell"></span><span class="preview-cell"><b>🌱</b></span>
+              <span class="preview-cell preview-enemy">🟣</span><span class="preview-cell preview-enemy">🟣</span>
+              <span class="preview-cell preview-next"></span>
+            </div>
+          </div>
+          <div class="preview-footer"><span>♥ ♥ ♥</span><span>SACRIFICIOS <b>1</b></span></div>
+          <span class="preview-spark spark-one" aria-hidden="true">✦</span>
+          <span class="preview-spark spark-two" aria-hidden="true">✧</span>
+        </div>
+      </section>
+
+      <section id="como-jugar" class="how-to" aria-labelledby="how-to-title">
+        <div class="section-heading">
+          <p class="eyebrow">TU PRÓXIMO TURNO</p>
+          <h2 id="how-to-title">Tres decisiones. Un jardín que salvar.</h2>
+        </div>
+        <div class="steps">
+          <article class="step-card">
+            <span class="step-number">01</span>
+            <h3>Elige una carta</h3>
+            <p>Cada guardián cuesta energía. Decide qué defensa necesitas.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">02</span>
+            <h3>Ocupa un carril</h3>
+            <p>Coloca guardianes en casillas libres para frenar el avance.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">03</span>
+            <h3>Resiste la oleada</h3>
+            <p>Termina el turno: tus guardianes atacan y los slimes avanzan.</p>
+          </article>
+        </div>
+      </section>
+
+      <footer class="menu-footer">
+        <span>SlimeTrouble</span>
+        <span>Un prototipo de estrategia por turnos</span>
+      </footer>
+    </main>
+  </body>
+</html>

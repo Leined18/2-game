@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#14251d">
+    <title>SlimeTrouble — Jardín de guardia</title>
+    <link rel="stylesheet" href="./styles/styles.css">
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">DEFENSA TÁCTICA · PROTOTIPO</p>
+          <h1>Slime<span>Trouble</span></h1>
+        </div>
+        <nav class="topbar-actions" aria-label="Navegación de partida">
+          <a class="button button-quiet" href="./index.html">← Menú</a>
+          <button id="restart" class="button button-quiet" type="button">Nueva partida</button>
+        </nav>
+      </header>
+
+      <section class="mission-panel" aria-label="Estado de la partida">
+        <div class="mission-copy">
+          <span class="mission-icon" aria-hidden="true">✦</span>
+          <div>
+            <h2>Jardín de guardia</h2>
+            <p id="message" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="stats">
+          <p><span>Jardín</span><strong id="health"></strong></p>
+          <p><span>Unidades</span><strong id="sacrifice-count"></strong></p>
+          <p><span>Ronda</span><strong id="round"></strong></p>
+        </div>
+      </section>
+
+      <section class="battle-panel" aria-label="Tablero de batalla">
+        <div class="board-heading">
+          <h2>Tu jardín</h2>
+          <p>Las columnas 1–2 son tu zona; la amenaza se anuncia antes de entrar.</p>
+        </div>
+        <div class="column-labels" aria-hidden="true">
+          <span class="column-label-player">TU ZONA</span>
+          <span class="column-label-enemy">ZONA ENEMIGA</span>
+          <span class="column-label-preview">SIGUIENTE</span>
+        </div>
+        <div id="board" class="board"></div>
+        <div class="legend">
+          <span><i class="legend-plant"></i> Guardián</span>
+          <span><i class="legend-slime"></i> Slime</span>
+          <span>Selecciona una carta, marca sus sacrificios y elige una casilla.</span>
+        </div>
+      </section>
+
+      <section class="bottom-panel" aria-label="Mano y turno">
+        <div class="hand-heading">
+          <div>
+            <p class="eyebrow">TU MANO</p>
+            <h2>Cartas de defensa</h2>
+          </div>
+          <div class="turn-actions">
+            <button id="cancel-selection" class="button button-quiet" type="button" disabled>Cancelar selección</button>
+            <button id="end-turn" class="button button-primary" type="button">Terminar turno <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+        <p id="selection-status" class="selection-status" aria-live="polite"></p>
+        <div id="hand" class="hand"></div>
+      </section>
+      <footer>Prototipo jugable · Cada ronda es un turno táctico.</footer>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
