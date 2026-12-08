@@ -4,27 +4,27 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#101914">
-    <meta name="description" content="Defiende tu jardín de las oleadas de slimes en SlimeTrouble.">
-    <title>SlimeTrouble — Menú principal</title>
+    <meta name="description" content="Acompaña al viajero por una ruta de biomas y criaturas.">
+    <title>Principium — Menú principal</title>
     <link rel="stylesheet" href="./styles/menu.css">
   </head>
   <body>
     <main class="menu-shell">
       <header class="menu-header">
-        <a class="brand" href="./index.html" aria-label="SlimeTrouble, inicio">
+        <a class="brand" href="./index.html" aria-label="Principium, inicio">
           <span class="brand-mark" aria-hidden="true">✦</span>
-          <span>Slime<span class="brand-accent">Trouble</span></span>
+          <span>PRINCIPIUM</span>
         </a>
         <span class="status-pill"><span aria-hidden="true"></span> PROTOTIPO JUGABLE</span>
       </header>
 
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow">EL JARDÍN ESTÁ EN PELIGRO</p>
-          <h1 id="hero-title">Piensa rápido.<br><span>Planta defensa.</span></h1>
+          <p class="eyebrow">UNA RUTA ENTRE BIOMAS</p>
+          <h1 id="hero-title">La senda es larga.<br><span>Elige quién te acompaña.</span></h1>
           <p class="hero-description">
-            Los slimes avanzan por los carriles. Elige tus guardianes, administra la energía
-            y protege el jardín turno a turno.
+            El viajero avanza mientras las criaturas descienden por cuatro sendas.
+            Transmuta a tus compañeros y decide qué sacrificas para seguir adelante.
           </p>
           <div class="hero-actions">
             <a class="button button-primary" href="./game.html">
@@ -35,39 +35,39 @@
           <div class="quick-facts" aria-label="Características">
             <span>4 carriles</span><i aria-hidden="true"></i>
             <span>Cartas tácticas</span><i aria-hidden="true"></i>
-            <span>Oleadas de slimes</span>
+            <span>Ruta de biomas</span>
           </div>
         </div>
 
         <div class="preview-card" aria-label="Vista previa del tablero" role="img">
           <div class="preview-heading">
             <div><span class="preview-dot"></span><span class="preview-dot"></span><span class="preview-dot"></span></div>
-            <span>JARDÍN DE GUARDIA</span>
-            <span class="preview-round">RONDA 03</span>
+            <span>RUTA DEL VIAJERO</span>
+            <span class="preview-round">BOSQUE I</span>
           </div>
           <div class="preview-board" aria-hidden="true">
-            <div class="preview-lane">
-              <span class="preview-cell"><b>🌱</b></span><span class="preview-cell"></span>
-              <span class="preview-cell preview-enemy">🟣</span><span class="preview-cell"></span>
-              <span class="preview-cell preview-next"></span>
+            <div class="preview-depth">
+              <span class="preview-cell"></span><span class="preview-cell"></span>
+              <span class="preview-cell preview-next preview-next-active">🟣</span><span class="preview-cell"></span>
             </div>
-            <div class="preview-lane">
-              <span class="preview-cell"></span><span class="preview-cell"><b>🌱</b></span>
+            <div class="preview-depth">
               <span class="preview-cell"></span><span class="preview-cell preview-enemy">🟣</span>
-              <span class="preview-cell preview-next preview-next-active">🟣</span>
+              <span class="preview-cell"></span><span class="preview-cell"></span>
             </div>
-            <div class="preview-lane">
-              <span class="preview-cell"><b>🌿</b></span><span class="preview-cell"></span>
+            <div class="preview-depth">
+              <span class="preview-cell"></span><span class="preview-cell"></span>
               <span class="preview-cell preview-enemy">🟣</span><span class="preview-cell"></span>
-              <span class="preview-cell preview-next"></span>
             </div>
-            <div class="preview-lane">
-              <span class="preview-cell"></span><span class="preview-cell"><b>🌱</b></span>
-              <span class="preview-cell preview-enemy">🟣</span><span class="preview-cell preview-enemy">🟣</span>
-              <span class="preview-cell preview-next"></span>
+            <div class="preview-depth">
+              <span class="preview-cell preview-ally">🌿</span><span class="preview-cell"></span>
+              <span class="preview-cell"></span><span class="preview-cell preview-ally">🌱</span>
+            </div>
+            <div class="preview-depth">
+              <span class="preview-cell"></span><span class="preview-cell preview-ally">🌱</span>
+              <span class="preview-cell"></span><span class="preview-cell"></span>
             </div>
           </div>
-          <div class="preview-footer"><span>♥ ♥ ♥</span><span>SACRIFICIOS <b>1</b></span></div>
+          <div class="preview-footer"><span>♥ ♥ ♥</span><span>TRAMO <b>03 / 08</b></span></div>
           <span class="preview-spark spark-one" aria-hidden="true">✦</span>
           <span class="preview-spark spark-two" aria-hidden="true">✧</span>
         </div>
@@ -76,29 +76,29 @@
       <section id="como-jugar" class="how-to" aria-labelledby="how-to-title">
         <div class="section-heading">
           <p class="eyebrow">TU PRÓXIMO TURNO</p>
-          <h2 id="how-to-title">Tres decisiones. Un jardín que salvar.</h2>
+          <h2 id="how-to-title">Tres decisiones para seguir la ruta.</h2>
         </div>
         <div class="steps">
           <article class="step-card">
             <span class="step-number">01</span>
             <h3>Elige una carta</h3>
-            <p>Cada guardián cuesta energía. Decide qué defensa necesitas.</p>
+            <p>Las cartas pagan su coste con compañeros que ya están en el camino.</p>
           </article>
           <article class="step-card">
             <span class="step-number">02</span>
             <h3>Ocupa un carril</h3>
-            <p>Coloca guardianes en casillas libres para frenar el avance.</p>
+            <p>Prepara tus sendas; las amenazas y su carril se anuncian antes.</p>
           </article>
           <article class="step-card">
             <span class="step-number">03</span>
             <h3>Resiste la oleada</h3>
-            <p>Termina el turno: tus guardianes atacan y los slimes avanzan.</p>
+            <p>Termina el turno: los enemigos descienden y el viajero continúa.</p>
           </article>
         </div>
       </section>
 
       <footer class="menu-footer">
-        <span>SlimeTrouble</span>
+        <span>Principium</span>
         <span>Un prototipo de estrategia por turnos</span>
       </footer>
     </main>

@@ -1,6 +1,6 @@
 # SlimeTrouble
 
-Prototipo web de estrategia táctica por turnos: sacrifica guardianes para desplegar otros, protege cuatro carriles y detén las oleadas de slimes.
+Prototipo web de estrategia táctica por turnos: acompaña a un viajero en una ruta por biomas y gestiona cuatro sendas de amenazas.
 
 ## Requisitos
 
@@ -19,11 +19,14 @@ Puedes fijar una semilla reproducible con `?seed=123`.
 
 ## Controles
 
-1. Selecciona una carta. El Aliento aparece gratis una vez por turno si hay espacio en tu zona.
-2. Para las demás cartas, marca en el tablero tantas unidades aliadas como indique su coste de sacrificio. Puedes sacrificar en cualquier carril.
-3. Coloca la carta en tu zona (columnas 1–2). También puedes ocupar una casilla que hayas seleccionado para sacrificar.
-4. Los slimes anuncian el carril de entrada. Si esa casilla enemiga está ocupada, la amenaza espera; un slime en el frente ataca hasta que lo elimines.
-5. Pulsa **Terminar turno** para resolver ataques, avance enemigo y aparición del siguiente Aliento.
+1. Baja el cursor hacia el borde inferior para revelar la mano (también puedes pulsar «Tu mano»). En móvil, pulsa la bandeja.
+2. Selecciona una carta. El Aliento aparece gratis una vez por turno si hay espacio en tu zona.
+3. Para las demás cartas, marca en el tablero tantas unidades aliadas como indique su coste de sacrificio. Puedes sacrificar en cualquier carril.
+4. Coloca la carta en una casilla libre de la zona inferior (las dos filas del viajero). También puedes ocupar una casilla que hayas seleccionado para sacrificar.
+5. Los slimes anuncian el carril desde la parte superior y descienden hacia el viajero. Si su entrada está ocupada, esperan; al llegar abajo atacan hasta que los elimines.
+6. Pulsa **Terminar turno** para resolver ataques, avance enemigo y aparición del siguiente Aliento.
+
+La ruta muestra cuatro biomas como guía visual; las reglas y encuentros todavía son los mismos en todos.
 
 Los fuentes y artefactos generados de Python/Pygame se retiraron. Los sonidos originales se conservan en `assets/audio/`; el MVP aún no los reproduce.
 

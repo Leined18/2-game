@@ -3,16 +3,16 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#14251d">
-    <title>SlimeTrouble — Jardín de guardia</title>
+    <meta name="theme-color" content="#111a19">
+    <title>Principium — La ruta</title>
     <link rel="stylesheet" href="./styles/styles.css">
   </head>
   <body>
     <main class="game-shell">
       <header class="topbar">
         <div>
-          <p class="eyebrow">DEFENSA TÁCTICA · PROTOTIPO</p>
-          <h1>Slime<span>Trouble</span></h1>
+          <p class="eyebrow">UNA EXPEDICIÓN ALQUÍMICA</p>
+          <h1>PRINCIPIUM<span class="title-mark">✳</span></h1>
         </div>
         <nav class="topbar-actions" aria-label="Navegación de partida">
           <a class="button button-quiet" href="./index.html">← Menú</a>
@@ -20,44 +20,65 @@
         </nav>
       </header>
 
-      <section class="mission-panel" aria-label="Estado de la partida">
+      <section class="journey-panel" aria-label="Progreso de la expedición">
+        <div class="journey-copy">
+          <span class="journey-mark" aria-hidden="true">⌁</span>
+          <div>
+            <p class="eyebrow">RUTA DEL VIAJERO</p>
+            <h2 id="biome-name"></h2>
+          </div>
+        </div>
+        <ol id="route" class="route" aria-label="Biomas de la ruta"></ol>
+        <div class="journey-stats">
+          <p><span>Vitalidad</span><strong id="health"></strong></p>
+          <p><span>Compañeros</span><strong id="sacrifice-count"></strong></p>
+          <p><span>Tramo</span><strong id="round"></strong></p>
+        </div>
+      </section>
+
+      <section class="battle-panel" aria-label="Camino y combate">
         <div class="mission-copy">
           <span class="mission-icon" aria-hidden="true">✦</span>
           <div>
-            <h2>Jardín de guardia</h2>
+            <h2>La senda</h2>
             <p id="message" aria-live="polite"></p>
           </div>
         </div>
-        <div class="stats">
-          <p><span>Jardín</span><strong id="health"></strong></p>
-          <p><span>Unidades</span><strong id="sacrifice-count"></strong></p>
-          <p><span>Ronda</span><strong id="round"></strong></p>
-        </div>
-      </section>
-
-      <section class="battle-panel" aria-label="Tablero de batalla">
         <div class="board-heading">
-          <h2>Tu jardín</h2>
-          <p>Las columnas 1–2 son tu zona; la amenaza se anuncia antes de entrar.</p>
+          <div>
+            <p class="eyebrow">CUATRO SENDAS · AMENAZAS A LA VISTA</p>
+            <h2>El camino desciende hacia ti</h2>
+          </div>
+          <p class="board-hint">Tus unidades esperan al viajero en el extremo inferior.</p>
         </div>
-        <div class="column-labels" aria-hidden="true">
-          <span class="column-label-player">TU ZONA</span>
-          <span class="column-label-enemy">ZONA ENEMIGA</span>
-          <span class="column-label-preview">SIGUIENTE</span>
+        <div class="formation">
+          <div class="depth-labels" aria-hidden="true">
+            <span>AVISO</span>
+            <span>LEJOS</span>
+            <span>ACECHA</span>
+            <span>COMPAÑERO</span>
+            <span>VIAJERO</span>
+          </div>
+          <div id="board" class="board"></div>
         </div>
-        <div id="board" class="board"></div>
         <div class="legend">
-          <span><i class="legend-plant"></i> Guardián</span>
+          <span><i class="legend-plant"></i> Compañero</span>
           <span><i class="legend-slime"></i> Slime</span>
-          <span>Selecciona una carta, marca sus sacrificios y elige una casilla.</span>
+          <span>Las criaturas descienden; las cartas se juegan abajo.</span>
         </div>
       </section>
 
-      <section class="bottom-panel" aria-label="Mano y turno">
+      <section id="hand-dock" class="hand-dock" aria-label="Mano y turno">
+        <button id="hand-toggle" class="hand-toggle" type="button" aria-expanded="false" aria-controls="hand">
+          <span class="handle-grip" aria-hidden="true"></span>
+          <span class="hand-toggle-copy"><strong>Tu mano</strong><span>Acerca el cursor para revelar tus cartas</span></span>
+          <span id="hand-count" class="hand-count" aria-label="Cartas en mano"></span>
+          <span class="hand-toggle-arrow" aria-hidden="true">⌃</span>
+        </button>
         <div class="hand-heading">
           <div>
             <p class="eyebrow">TU MANO</p>
-            <h2>Cartas de defensa</h2>
+            <h2>Elige tu siguiente movimiento</h2>
           </div>
           <div class="turn-actions">
             <button id="cancel-selection" class="button button-quiet" type="button" disabled>Cancelar selección</button>
@@ -67,7 +88,6 @@
         <p id="selection-status" class="selection-status" aria-live="polite"></p>
         <div id="hand" class="hand"></div>
       </section>
-      <footer>Prototipo jugable · Cada ronda es un turno táctico.</footer>
     </main>
     <script type="module" src="./src/main.js"></script>
   </body>

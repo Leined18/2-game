@@ -21,6 +21,13 @@ export const ENEMY_TYPES = Object.freeze({
   }),
 });
 
+export const BIOMES = Object.freeze([
+  "Bosque de Bruma",
+  "Ciénaga Silente",
+  "Tierras Ceniza",
+  "Cumbre Velada",
+]);
+
 export const CARDS = Object.freeze({
   sprout: Object.freeze({
     id: "sprout",

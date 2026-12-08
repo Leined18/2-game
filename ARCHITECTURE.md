@@ -32,12 +32,13 @@ El dominio no depende del navegador ni de la UI. `main.js` coordina eventos, reg
 ## Decisiones para el MVP
 
 - JavaScript nativo con ES modules; sin framework ni dependencias.
-- Un tablero de cuatro carriles por cinco columnas: dos columnas de guardianes, dos de enemigos y una vista previa oscurecida del siguiente slime.
+- Un tablero de cuatro carriles verticales: aviso arriba, dos espacios enemigos al centro y dos espacios del viajero abajo. La mano se despliega desde una bandeja inferior.
 - Las cartas se pagan sacrificando unidades ya colocadas; cada unidad vale un sacrificio y puede salir de cualquier carril.
 - Un Aliento temporal y gratuito puede colocarse una vez por turno si hay un espacio libre. Tiene 1 de salud, no ataca y puede sacrificarse.
 - La amenaza anuncia carril y tipo. Si la entrada está ocupada, conserva su anuncio hasta que pueda entrar.
-- Los slimes avanzan a la posición enemiga frontal; allí atacan al guardián más cercano o dañan el jardín si no hay uno, y permanecen hasta morir.
-- La UI es DOM accesible en vez de Canvas: simplifica interacción y pruebas del MVP.
+- Los slimes descienden hasta la posición frontal; allí atacan al compañero más cercano o dañan la vitalidad del viajero si no hay uno, y permanecen hasta morir.
+- La UI es DOM accesible en vez de Canvas: simplifica interacción y pruebas del MVP. Los carriles se dibujan en vertical aunque el dominio conserva su coordenada de profundidad.
+- La ruta muestra cuatro biomas y su avance visual; las diferencias de reglas entre biomas quedan fuera de este MVP.
 - La lógica muta un estado de partida único para mantener pequeña la superficie del prototipo.
 - La semilla se puede fijar mediante `?seed=...` para reproducir partidas.
 - El servidor local sirve solo archivos del proyecto y escucha en `127.0.0.1`.

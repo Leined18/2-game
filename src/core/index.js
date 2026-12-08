@@ -79,7 +79,7 @@ export function createGame(seed = Date.now()) {
     turn: 1,
     health: RULES.startingHealth,
     status: "playing",
-    message: "Un slime anuncia su entrada. Elige una carta y defiende el jardín.",
+    message: "Un slime desciende por la ruta. Prepara la defensa del viajero.",
     hand: [],
     deck: shuffle(STARTING_DECK, createRng(seed)),
     discard: [],
@@ -171,7 +171,7 @@ export function placeSelectedCard(state, lane, column) {
     return false;
   }
   if (column >= RULES.playerColumns) {
-    state.message = "Los guardianes solo pueden colocarse en las dos primeras columnas.";
+    state.message = "Los guardianes solo pueden colocarse en la zona inferior.";
     return false;
   }
   if (state.plants.some((plant) => plant.lane === lane && plant.column === column)) {
@@ -179,7 +179,7 @@ export function placeSelectedCard(state, lane, column) {
       (plant) => plant.lane === lane && plant.column === column,
     );
     if (!state.selectedSacrificeIds.includes(target.id)) {
-      state.message = "Esa casilla está ocupada. Solo puedes reemplazar una unidad seleccionada para sacrificar.";
+      state.message = "Casilla ocupada: selecciónala como sacrificio para reemplazar la unidad.";
       return false;
     }
   }
@@ -205,8 +205,8 @@ export function placeSelectedCard(state, lane, column) {
   state.selectedCardInstanceId = null;
   state.selectedSacrificeIds = [];
   state.message = definition.temporary
-    ? `El Aliento protege el carril ${lane + 1}.`
-    : `${definition.name} protege el carril ${lane + 1}.`;
+    ? `El Aliento acompaña al viajero por el carril ${lane + 1}.`
+    : `${definition.name} acompaña al viajero por el carril ${lane + 1}.`;
   return true;
 }
 
@@ -262,17 +262,17 @@ export function endTurn(state) {
   resolveCombat(state);
   if (state.health <= 0) {
     state.status = "lost";
-    state.message = "El jardín ha caído. Inicia otra partida para volver a intentarlo.";
+    state.message = "El viajero no pudo continuar. Inicia otra expedición para volver a intentarlo.";
     return true;
   }
   if (state.enemies.length === 0 && state.enemiesSpawned >= RULES.maxSpawnRounds) {
     state.status = "won";
-    state.message = "¡Jardín a salvo! Has detenido todos los slimes.";
+    state.message = "¡Ruta despejada! El viajero ha superado este trayecto.";
     return true;
   }
   if (state.turn >= RULES.maxTurns) {
     state.status = "lost";
-    state.message = "Los slimes invadieron el jardín. Inicia otra partida para volver a intentarlo.";
+    state.message = "La ruta quedó atrás. Inicia otra expedición para volver a intentarlo.";
     return true;
   }
 
@@ -285,7 +285,7 @@ export function endTurn(state) {
   drawCard(state);
   generateBreath(state);
   if (spawnedEnemy) {
-    state.message = `Oleada ${state.enemiesSpawned}/${RULES.maxSpawnRounds}: un slime ha entrado al jardín.`;
+    state.message = `Tramo ${state.enemiesSpawned}/${RULES.maxSpawnRounds}: un slime desciende a la ruta.`;
   } else if (state.nextEnemy) {
     state.message = "La amenaza anunciada espera a que se libere su entrada.";
   } else {

@@ -10,6 +10,7 @@ import { CARDS } from "./data/index.js";
 import { renderGame } from "./ui/index.js";
 
 let state = createGame(readSeed());
+let handTogglePointerType = null;
 
 function readSeed() {
   const seed = Number(new URLSearchParams(window.location.search).get("seed"));
@@ -19,6 +20,39 @@ function readSeed() {
 function refresh() {
   renderGame(state);
 }
+
+function setHandRevealed(revealed) {
+  document.body.classList.toggle("hand-revealed", revealed);
+  document.querySelector("#hand-toggle").setAttribute("aria-expanded", String(revealed));
+}
+
+document.addEventListener("pointermove", (event) => {
+  if (event.pointerType === "mouse") {
+    setHandRevealed(event.clientY >= window.innerHeight * 0.76);
+  }
+});
+
+document.querySelector("#hand-dock").addEventListener("focusin", () => {
+  if (document.activeElement.id !== "hand-toggle") {
+    setHandRevealed(true);
+  }
+});
+
+document.querySelector("#hand-toggle").addEventListener("pointerdown", (event) => {
+  handTogglePointerType = event.pointerType;
+});
+
+document.querySelector("#hand-toggle").addEventListener("click", () => {
+  const isRevealed = document.body.classList.contains("hand-revealed");
+  setHandRevealed(handTogglePointerType === "mouse" || !isRevealed);
+  handTogglePointerType = null;
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    setHandRevealed(false);
+  }
+});
 
 document.querySelector("#board").addEventListener("click", (event) => {
   const tile = event.target.closest("[data-lane][data-column]");
